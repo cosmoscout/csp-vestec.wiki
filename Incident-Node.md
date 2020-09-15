@@ -3,7 +3,7 @@ The Incident Node loads data off a Vestec System and provides it via the node ed
 
 ## Output port guessing
 Based on the provided file metadata the incident node tries to guess the correct output port type.  
-When registering a dataset on an incident set the `Type` filed to one of the supported output types listed below.
+When registering a dataset on an incident, set the `Type` filed to one of the supported output types listed below.
 
 Alternatively you can add your own `Type -> Output` mappings by calling `IncidentNode.addTypeMapping(from, to);`, where `from` is the conent of the `Type` field, and `to` is one of the supported output types.
 
