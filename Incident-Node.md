@@ -17,11 +17,13 @@ CinemaDB json files readable by the [VTK HttpDataSetReader](https://kitware.gith
 The dataset should be a zip-file containing a single top-level folder which contains the `index.json` and `data` folder.  
 Type-field mappings: `CINEMA_DB`, `CINEMA_DB_JSON`
 
-### CINEMA_DB_PATH
+### PATH
+For nodes that expect a local file system path, the path type can be used. For Datasets with the type filed set to `path`, the incident node extracts the uplaoded dataset and outputs the path to the extracted files. 
+
+#### CinemaDB Path
 A path to CinemaDB vtu files readable by the `CinemaDBNode`.  
 The CinemaDBNode convertes vtu files readable by the [VTK HttpDataSetReader](https://kitware.github.io/vtk-js/examples/HttpDataSetReader.html).  
 The dataset should be a zip-file containing a single folder with a `data.csv` and `data`-folder.  
-Type-field mappings: `CINEMA_DB_PATH`
 
 ### POINT_ARRAY
 TBD
