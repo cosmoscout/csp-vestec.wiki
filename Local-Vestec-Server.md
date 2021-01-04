@@ -1,8 +1,37 @@
-# Local Vestec Server
-Written for version `1.2.513`
+# Vestec WP5 Docker Ubuntu 18.04
+Written for Vestec Release `3e414b4` 03.12.2020
 
-## Installation
+## Docker Setup (optional)
+Remove the default Docker installation that ships with Ubuntu.  
 
+```bash
+sudo apt-get remove docker docker-engine docker.io containerd runc
+
+sudo apt-get install apt-transport-https ca-certificates curl gnupg-agent software-properties-common
+
+# Add the GPG Key
+curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo apt-key add -
+
+# Add the repository
+sudo add-apt-repository "deb [arch=amd64] https://download.docker.com/linux/ubuntu $(lsb_release -cs) stable"
+
+# Install docker
+apt-get update
+apt-get install docker-ce docker-ce-cli containerd.io
+```
+
+### Docker Compose (required)
+Download the current stable release:
+```shell script
+sudo curl -L "https://github.com/docker/compose/releases/download/1.27.4/docker-compose-$(uname -s)-$(uname -m)" -o /usr/local/bin/docker-compose
+
+sudo chmod +x /usr/local/bin/docker-compose
+
+# Optionally symlink to bin
+sudo ln -s /usr/local/bin/docker-compose /usr/bin/docker-compose
+```
+
+## Vestec Setup
 Clone the vestec repository from https://github.com/EPCCed/vestec-wp5.git
 ```shell script
 $ git clone https://github.com/EPCCed/vestec-wp5.git
@@ -22,7 +51,6 @@ index ebb4805..ff35aaa 100644
 +#RUN cat /app/MachineInterface/misc/ssh_archer_config >> /etc/ssh/ssh_config
  RUN pip install -r /app/MachineInterface/requirements.txt
  CMD python interface.py --config machines.yaml
-
 ```
 
 Update required paths in `DockerFiles/docker-compose.yml`
@@ -45,7 +73,6 @@ index 03d902a..a958a97 100644
        MYSQL_ROOT_PASSWORD: "changeme"
      volumes:
 -      - "/var/vestec/db:/var/lib/mysql"
-+#      - "/var/vestec/db:/var/lib/mysql"
 +      - "../var/vestec/db:/var/lib/mysql"
      networks:
        - vestec
@@ -156,25 +183,26 @@ If you want to change the database name or password edit `environment_variables.
 
 ```shell script
 $ cd DockerFiles
-$ docker-compose build
+$ sudo docker-compose pull
+$ sudo docker-compose build
 ```
 
 Start the mariadb container and create the vestec database (in a second shell).
 
 ```shell script
-$ docker-compose up maria
-$ docker exec -it mariadb /bin/bash
+$ sudo docker-compose up maria
+$ sudo docker exec -it mariadb /bin/bash
 $ mysql -u root -p -h 0.0.0.0
 $ CREATE DATABASE testdbbp;
 $ exit;
 $ exit
-$ docker-compose down
+$ sudo docker-compose down
 ```
 
 Start all container
 
 ```shell script
-$ docker-compose up -d
+$ sudo docker-compose up -d
 ```
 
 The nginx instance is listening on port 80.
@@ -182,7 +210,7 @@ Visit the site: http://localhost:80 and create a user.
 The user needs to be activated and set to admin.
 
 ```shell script
-$ docker exec -it msm /bin/bash
+$ sudo docker exec -it msm /bin/bash
 $ cd ../CommandLine
 $ python manage_user.py -e USERNAME
 $ ptyhon manage_user.py -admin USERNAME
@@ -206,3 +234,7 @@ In the popup select the created workflow from the dropdown and select `Add Workf
 ### Creating an incident
 After access to a workflow was granted, the user can now add incidents.
 Newly created incidents are in `PENDING` state, to activate an incident click the eye button on the home screen and  press the `Activate Incident` button.
+
+
+# Bugs
+Login is currently not possible: See Bug https://github.com/EPCCed/vestec-wp5/issues/30
