@@ -1,5 +1,5 @@
 # Vestec WP5 Docker Ubuntu 18.04
-Written for Vestec Release `3e414b4` 03.12.2020
+Written for Vestec commit `3e414b4` 03.12.2020
 
 ## Docker Setup (optional)
 Remove the default Docker installation that ships with Ubuntu.  
@@ -36,6 +36,23 @@ Clone the vestec repository from https://github.com/EPCCed/vestec-wp5.git
 ```shell script
 $ git clone https://github.com/EPCCed/vestec-wp5.git
 ```
+
+Fix [#30](https://github.com/EPCCed/vestec-wp5/issues/30)
+```diff
+diff --git a/ExternalServices/requirements.txt b/ExternalServices/requirements.txt
+index 150cd55..48c631b 100644
+--- a/ExternalServices/requirements.txt
++++ b/ExternalServices/requirements.txt
+@@ -4,7 +4,7 @@ chardet==3.0.4
+ Click==7.0
+ Flask==1.0.2
+ Flask-RESTful==0.3.7
+-flask_jwt_extended==3.20.0
++flask_jwt_extended==3.25.0
+ gunicorn==19.9.0
+ idna==2.8
+ itsdangerous==1.1.0
+````
 
 Fix the `MachineInterface` Dockerfile
 ```diff
@@ -235,6 +252,6 @@ In the popup select the created workflow from the dropdown and select `Add Workf
 After access to a workflow was granted, the user can now add incidents.
 Newly created incidents are in `PENDING` state, to activate an incident click the eye button on the home screen and  press the `Activate Incident` button.
 
-
-# Bugs
-Login is currently not possible: See Bug https://github.com/EPCCed/vestec-wp5/issues/30
+### Adding Data to an incident
+Only activated incidents can have data added to them.  
+To make data usable by the CosmoScout Incident Node visit [the documentation](https://github.com/cosmoscout/csp-vestec/wiki/Incident-Node).
