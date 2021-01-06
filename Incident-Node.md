@@ -23,7 +23,25 @@ For nodes that expect a local file system path, the path type can be used. For D
 #### CinemaDB Path
 A path to CinemaDB vtu files readable by the `CinemaDBNode`.  
 The CinemaDBNode convertes vtu files readable by the [VTK HttpDataSetReader](https://kitware.github.io/vtk-js/examples/HttpDataSetReader.html).  
-The dataset should be a zip-file containing a single folder with a `data.csv` and `data`-folder.  
+The dataset should be a zip-file containing `data.csv` and the `data`-folder. See the example below:
+
+```tree
+data.zip
+│   data.csv
+│
+└───data
+    │   110095.vtm
+    │   113805.vtm
+    │   ...
+    │
+    ├───110095
+    │       110095_0.vtu
+    │
+    ├───113805
+    │       113805_0.vtu
+    │
+    └───...
+```
 
 ### POINT_ARRAY
 TBD
